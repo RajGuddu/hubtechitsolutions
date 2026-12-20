@@ -1,10 +1,12 @@
 
     <div class="edu-breadcrumb-area breadcrumb-style-2 ">
-        <img src="<?= base_url('public/assets/images/bg/bg-image-19.webp') ?>" class="breadcrumb-bg" alt="">
+        <?php $image = $banner->brochure??''?>
+        <img src="<?= base_url(IMAGE_PATH.$image) ?>" class="breadcrumb-bg" alt="">
         <div class="container breadcrumb-content">
             <div class="breadcrumb-inner">
                 <div class="page-title">
-                    <h1 class="title">A Large Range of Course Learning Paths</h1>
+                    <h1 class="title"><?=$banner->main_title??''?></h1>
+                    <h3 class="text-white mt-3"><?=$banner->sub_title ?? ''?></h3>
                 </div>
                 <ul class="edu-breadcrumb">
                     <li class="breadcrumb-item"><a href="<?=base_url()?>">Home</a></li>
@@ -21,6 +23,12 @@
 <section class="edu-section-gap contact-modern-area">
     <div class="container">
         <div class="row align-items-stretch g-4">
+            <!-- alert -->
+            <div class="col-lg-12">
+                <?php if(session()->getFlashdata('message') !== NULL){
+                    echo alertBS(session()->getFlashdata('message'),session()->getFlashdata('type'));
+                } ?>
+            </div>
             <!--=====================================-->
             <!--=       Contact Information         =-->
             <!--=====================================-->
@@ -113,55 +121,55 @@
                             get back to you as soon as possible.
                         </p>
                     </div>
-                    <form action="<?=base_url('home/save_contact_us')?>"
+                    <form action="<?=current_url()?>"
                           method="post"
                           class="rnt-contact-form"
                           id="contact_us_form">
                         <?= csrf_field() ?>
                         <div class="row">
                             <!-- Name -->
-                            <div class="col-md-6">
+                            <div class="col-md-12">
                                 <div class="contact-form-group">
                                     <label for="contactname">
-                                        Your Name
+                                        Your Name<span>*</span>
                                     </label>
                                     <input type="text"
                                            name="name"
                                            id="contactname"
                                            placeholder="Enter your name">
                                     <span class="contact-error"
-                                          id="nameErr"></span>
+                                          id="nameErr"><?= isset($validation) ? display_error($validation, 'name') : '' ?></span>
                                 </div>
                             </div>
                             <!-- Email -->
                             <div class="col-md-6">
                                 <div class="contact-form-group">
                                     <label for="contactemail">
-                                        Email Address
+                                        Email Address<span>*</span>
                                     </label>
                                     <input type="email"
                                            name="email"
                                            id="contactemail"
                                            placeholder="Enter your email">
                                     <span class="contact-error"
-                                          id="emailErr"></span>
+                                          id="emailErr"><?= isset($validation) ? display_error($validation, 'email') : '' ?></span>
                                 </div>
                             </div>
                             <!-- Phone -->
                             <div class="col-md-6">
                                 <div class="contact-form-group">
                                     <label for="contactphone">
-                                        Phone Number
+                                        Phone Number<span>*</span>
                                     </label>
                                     <input type="text"
                                            name="phone"
                                            id="contactphone"
                                            placeholder="Enter your phone number">
                                     <span class="contact-error"
-                                          id="phoneErr"></span>
+                                          id="phoneErr"><?= isset($validation) ? display_error($validation, 'phone') : '' ?></span>
                                 </div>
                             </div>
-                            <!-- Subject -->
+                            <?php /* <!-- Subject -->
                             <div class="col-md-6">
                                 <div class="contact-form-group">
                                     <label for="contactsubject">
@@ -172,7 +180,7 @@
                                            id="contactsubject"
                                            placeholder="Enter subject">
                                 </div>
-                            </div>
+                            </div> */ ?>
                             <!-- Message -->
                             <div class="col-12">
                                 <div class="contact-form-group">
@@ -184,15 +192,17 @@
                                               placeholder="Write your message here..."></textarea>
                                 </div>
                             </div>
+                            <input type="hidden" name="token" id="token" value="">
                             <!-- Submit -->
                             <div class="col-12">
                                 <div class="contact-submit-wrap">
-                                    <a href="javascript:void(0);"
-                                       id="contact-submit-btn"
+                                    <button type="submit"
+                                       <?php /*id="contact-submit-btn" ajax disabled*/?>
+                                       id="send-message"
                                        class="edu-btn contact-submit-btn">
                                         Send Message
                                         <i class="icon-4"></i>
-                                    </a>
+                                    </buttom>
                                 </div>
                             </div>
                         </div>
@@ -202,6 +212,15 @@
         </div>
     </div>
 </section>
+<script src="https://www.google.com/recaptcha/api.js?render=<?=$siteKey?>"></script>
+<script>
+    grecaptcha.ready(function() {
+        grecaptcha.execute('<?=$siteKey?>', {action: 'submit'}).then(function(token) {
+            var response = document.getElementById("token");
+            response.value = token;
+        });
+    });
+</script>
 <style>
 /* =========================================================
    Contact Page

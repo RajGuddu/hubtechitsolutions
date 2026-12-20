@@ -100,10 +100,15 @@ class Common_model extends Model
         $result = $builder->update($data);
         return $result;
     }
-    public function get_banners(){
+    public function get_banners($pageId = NULL){
         $builder = $this->db->table($this->bannerTbl.' b');
         $builder->select('b.*, p.page_name');
         $builder->join($this->pageTbl.' p', 'b.page = p.id');
+        if($pageId != NULL){
+            $builder->where('b.page', $pageId);
+            $builder->where('b.status', 1);
+        }
+        $builder->orderBy('b.page','ASC');
         $query = $builder->get();
         $result = $query->getResult();
         return $result;
@@ -113,6 +118,7 @@ class Common_model extends Model
         $builder->select('b.*');
         $builder->where('page', $pageId);
         $builder->where('status', 1);
+        $builder->orderBy('b.page','ASC');
         $query = $builder->get();
         $result = $query->getRow();
         return $result;

@@ -1,9 +1,11 @@
 <div class="edu-breadcrumb-area breadcrumb-style-2 ">
-    <img src="<?= base_url('public/assets/images/bg/bg-image-19.webp') ?>" class="breadcrumb-bg" alt="">
+    <?php $image = $banner->brochure??''?>
+    <img src="<?= base_url(IMAGE_PATH.$image) ?>" class="breadcrumb-bg" alt="">
     <div class="container breadcrumb-content">
         <div class="breadcrumb-inner">
             <div class="page-title">
-                <h1 class="title">A Large Range of Course Learning Paths</h1>
+                <h1 class="title"><?=$banner->main_title??''?></h1>
+                <h3 class="text-white mt-3"><?=$banner->sub_title ?? ''?></h3>
             </div>
             <ul class="edu-breadcrumb">
                 <li class="breadcrumb-item"><a href="<?=base_url(); ?>">Home</a></li>

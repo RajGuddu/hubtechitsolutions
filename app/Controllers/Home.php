@@ -24,7 +24,9 @@ class Home extends BaseController
     {
         $data['title'] = 'Hubtech | Home';
         $data['popular_courses'] = $this->service_model->get_popular_courses();
-        $data['banner'] = $this->common_model->get_one_banner($pageId='1');
+        $data['banners'] = $this->common_model->get_banners($pageId='1');
+        $data['certificates'] = $this->common_model->getAllRecord('tbl_photo_gallery',['gallery_type'=>'C','status'=>1]);
+        $data['galleries'] = $this->common_model->getAllRecord('tbl_photo_gallery',['gallery_type'=>'P','status'=>1]);
         echo view('include/header', $data);
         echo view('home', $data);
         echo view('include/footer', $data);
@@ -33,6 +35,7 @@ class Home extends BaseController
         $data['title'] = 'Hubtech | A Large Range of Course Learning Paths';
         $data['courses'] = $this->service_model->get_all_courses();
         $data['course_category'] = $this->common_model->getAllRecord('tbl_course_category',['status'=>'1']);
+        $data['banner'] = $this->common_model->get_one_banner($pageId='5');
         echo view('include/header', $data);
         echo view('courses', $data);
         echo view('include/footer', $data);
@@ -40,20 +43,167 @@ class Home extends BaseController
     public function course_details($url=null){
         $data['title'] = 'Hubtech | '.ucwords(str_replace('-',' ',$url));
         $data['course'] = $this->service_model->get_one_course($url);
+        if(empty($data['course'])){
+            return redirect()->to('404');
+        }
         $data['course_category'] = $this->common_model->getAllRecord('tbl_course_category',['status'=>'1']);
+        $data['banner'] = $this->common_model->get_one_banner($pageId='6');
         echo view('include/header', $data);
         echo view('course-detail', $data);
         echo view('include/footer', $data);
     }
     public function about_us(){
         $data['title'] = 'Hubtech | About us';
+        $data['banner'] = $this->common_model->get_one_banner($pageId='4');
         echo view('include/header');
-        echo view('about');
+        echo view('about',$data);
         echo view('include/footer');
     }
     public function contact_us(){
         $data['title'] = 'Hubtech | Contact us';
         $data['settings'] = $this->common_model->get_setting(1);
+        $data['banner'] = $this->common_model->get_one_banner($pageId='3');
+        $siteKey = getenv('RECAPTCHA_SITE_KEY');
+        $secretKey = getenv('RECAPTCHA_SECRET_KEY');
+
+        if($this->request->getMethod() === 'post'){
+            // print_r($_POST); exit;
+            $rules = [
+               
+                'name'=>[
+                    'rules'=>'required|alpha_numeric_space',
+                    'errors'=>['required'=>'Your Full name is required',
+                                'alpha_numeric_space'=>'Please enter valid name.']
+                ],
+                
+                'email'=>[
+                    // 'rules'=>'required|valid_email|is_unique[tbl_members.email]',
+                    'rules'=>'required|valid_email',
+                    'errors'=>['required'=>'Email is required',
+                                'valid_email'=>'You must enter a valid email',
+                                // 'is_unique'=>'This email is already registered in our system',
+                            ]
+                ],
+                'phone'=>[
+                    'rules'=>'required|is_natural|min_length[10]|max_length[10]',
+                    'errors'=>['required'=>'Mobile No is required',
+                                'is_natural'=>'The Mobile No must only contain digits.',
+                                'min_length'=>'Mobile No must be 10 digit in length',
+                                'max_length'=>'Mobile No must not have more than 10 digit in length']
+                ],
+                
+                /*'last_qly'=>[
+                    'rules'=>'required',
+                    'errors'=>['required'=>'Last qualification is required',
+                                // 'min_length'=>'Password must have atleast 6 character in length',
+                                // 'max_length'=>'Password must not have characters more than 16 in length'
+                                ]
+                ],
+                'study_center'=>[
+                    'rules'=>'required',
+                    'errors'=>['required'=>'Study/school/college is required',
+                                // 'matches'=>'Confirm Password not matches to password'
+                                ]
+                ],
+                'consent'=>['rules'=>'required','errors'=>['required'=>'Please accept the consent before proceeding.']]*/
+            ];
+            
+
+            $validation = $this->validate($rules);
+            if(!$validation){
+                $data['validation'] = $this->validator; 
+            }else{
+                $token = $this->request->getPost('token');
+                $url = 'https://www.google.com/recaptcha/api/siteverify?secret='.$secretKey.'&response='.$token.'&remoteip='.$this->request->getIPAddress().'';
+                $res = file_get_contents($url);
+                $response = json_decode($res);
+
+                if($response->success){
+                    // print_r($_POST); exit;
+                    
+                    $post = array(
+                        'submit_from' => 'CU',
+                        'name' => $this->request->getPost('name'),
+                        'email' => $this->request->getPost('email'),
+                        'phone' => $this->request->getPost('phone'),
+                        // 'address' => $this->request->getPost('address'),
+                        // 'state' => $this->request->getPost('state'),
+                        // 'district' => $this->request->getPost('district'),
+                        // 'occupation' => $this->request->getPost('occupation'),
+                        // 'last_qly' => $this->request->getPost('last_qly'),
+                        // 'study_center' => $this->request->getPost('study_center'),
+                        // 'consent' => $this->request->getPost('consent'),
+                        'message' => $this->request->getPost('message'),
+                        'ipaddress' => $this->request->getIPAddress(),
+                        'added_at' => date('Y-m-d H:i:s'),
+                        'status' => 1
+                    );
+                    $insertId = $this->common_model->insertRecord('tbl_contact_us', $post);
+                    
+                    // $certificateNo = 'FEST-' . date('Y') . '-' . str_pad($insertId, 4, '0', STR_PAD_LEFT);
+                    // $this->common_model->updateRecord('tbl_contact_us', ['fes_cert_no'=>$certificateNo],['id'=>$insertId]);
+                    
+                    if($insertId){
+                        
+                        $mailData = array(
+                            'name' => $_POST['name'] ?? 'User',
+
+                            'heading' => 'Thank You for Contacting Us',
+
+                            'content' => '
+
+                                <p style="color:#555;font-size:15px;">
+                                    Thank you for contacting <strong>'.WEBSITE_NAME.'</strong>.
+                                    We have successfully received your message.
+                                </p>
+
+                                <p style="color:#555;font-size:15px;">
+                                    Our team will review your inquiry and get back to you
+                                    as soon as possible.
+                                </p>
+
+                                <p style="color:#555;font-size:15px;">
+                                    We appreciate your interest in '.WEBSITE_NAME.'.
+                                    If your inquiry requires further information, our team
+                                    may contact you using the details you provided.
+                                </p>
+
+                                <p style="color:#777;font-size:14px;">
+                                    This is an automated confirmation email. Please keep
+                                    this email for your reference.
+                                </p>
+                            ',
+
+                            'details' => [
+                                'Name' => $_POST['name'] ?? 'User',
+                                'Email' => $_POST['email'] ?? '',
+                                'Subject' => $_POST['subject'] ?? 'General Inquiry',
+                                'Message' => $_POST['message'] ?? ''
+                            ]
+                        );
+
+                        $mailConfig['subject'] = 'Contact Inquiry Received - '.WEBSITE_NAME;
+                        $mailConfig['mailto'] = $_POST['email'] ?? '';
+
+                        $mailConfig['attachment'] = [];
+
+                        $this->mail_to_user($mailConfig, $mailData);
+
+                        session()->setFlashdata(['message'=>'Your contact request has been submitted successfully! Our team will get back to you soon.','type'=>'success']);
+                        
+                    }else{
+                        session()->setFlashdata(['message'=>'Something went wrong!','type'=>'danger']);
+                    }
+                }else{
+                    session()->setFlashdata(['message'=>'Verification Failed!','type'=>'danger']);
+                    return redirect()->to(base_url('contact-us'))->withInput();
+                }
+                return redirect()->to(base_url('contact-us'));
+            }
+        }
+
+        $data['siteKey'] = $siteKey;
+        $data['secretKey'] = $secretKey;
         echo view('include/header', $data);
         echo view('contact', $data);
         echo view('include/footer', $data);
@@ -61,6 +211,7 @@ class Home extends BaseController
     public function terms_condition(){
         $data['title'] = 'Hubtech | Terms & Condition';
         $data['settings'] = $this->common_model->get_setting(1);
+        $data['banner'] = $this->common_model->get_one_banner($pageId='8');
         echo view('include/header', $data);
         echo view('terms_condition', $data);
         echo view('include/footer', $data);
@@ -68,6 +219,7 @@ class Home extends BaseController
     public function privacy_policy(){
         $data['title'] = 'Hubtech | Privacy Policy';
         $data['settings'] = $this->common_model->get_setting(1);
+        $data['banner'] = $this->common_model->get_one_banner($pageId='9');
         echo view('include/header', $data);
         echo view('privacy_policy', $data);
         echo view('include/footer', $data);
@@ -152,6 +304,7 @@ class Home extends BaseController
                 session()->setFlashdata('err', 'Certificate Details Not Found! Please check the certificate No/Enrollment No.');
             }
         }
+        $data['banner'] = $this->common_model->get_one_banner($pageId='12');
         echo view('include/header', $data);
         echo view('certificate', $data);
         echo view('include/footer', $data);
@@ -495,6 +648,7 @@ class Home extends BaseController
                 session()->setFlashdata('err', 'Certificate Details Not Found! Please check the certificate No/Enrollment No.');
             }
         }
+        $data['banner'] = $this->common_model->get_one_banner($pageId='10');
         echo view('include/header', $data);
         echo view('intern_verification', $data);
         echo view('include/footer', $data);
@@ -509,6 +663,7 @@ class Home extends BaseController
                 session()->setFlashdata('err', 'Certificate Details Not Found! Please check the certificate No/Enrollment No.');
             }
         }
+        $data['banner'] = $this->common_model->get_one_banner($pageId='11');
         echo view('include/header', $data);
         echo view('vocational_verification', $data);
         echo view('include/footer', $data);
@@ -716,7 +871,8 @@ class Home extends BaseController
     }
     public function gallery(){
         $data['title'] = 'Hubtech | Photo Gallery';
-        
+        $data['banner'] = $this->common_model->get_one_banner($pageId='7');
+        $data['galleries'] = $this->common_model->getAllRecord('tbl_photo_gallery',['gallery_type'=>'P','status'=>1]);
         echo view('include/header', $data);
         echo view('gallery', $data);
         echo view('include/footer', $data);

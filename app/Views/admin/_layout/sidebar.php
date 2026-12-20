@@ -175,10 +175,10 @@
           </li>
           <?php } ?>
 
-          <?php if(is_privilege(7) || is_privilege(8) || is_privilege(9) || is_privilege(10) || is_privilege(11)){
+          <?php if(is_privilege([7,8,9,10,11,28])){
             $collapsed = 'collapsed'; $show = ''; $active = ''; $areaexpanded = 'false';
 
-            if(in_array($segment2, ['cms','blogs','faq','testimonial','banner'])){
+            if(in_array($segment2, ['cms','blogs','faq','testimonial','banner','add_edit_banner','gallery'])){
               $collapsed = ''; $show = 'show'; $active = 'active'; $areaexpanded = 'true';
             }
           ?>
@@ -190,7 +190,7 @@
             </a>
             <div class="collapse <?=$show?>" id="manageWebsite">
               <ul class="nav flex-column sub-menu">
-                <?php if(is_privilege(7)){ ?>
+                <?php /* if(is_privilege(7)){ ?>
                 <li class="nav-item <?=($segment2=='cms')?'active':''?>"> <a class="nav-link" href="<?=base_url('admin/cms')?>">CMS</a></li>
                 <?php } ?>
                 <?php if(is_privilege(8)){ ?>
@@ -201,9 +201,12 @@
                 <?php } ?>
                 <?php if(is_privilege(10)){ ?>
                 <li class="nav-item <?=($segment2=='testimonial')?'active':''?>"> <a class="nav-link" href="<?=base_url('admin/testimonial')?>">Testimonial</a></li>
-                <?php } ?>
+                <?php } */ ?>
                 <?php if(is_privilege(11)){ ?>
-                <li class="nav-item <?=($segment2=='banner')?'active':''?>"> <a class="nav-link" href="<?=base_url('admin/banner')?>">Banner</a></li>
+                <li class="nav-item <?=(in_array($segment2, ['banner','add_edit_banner']))?'active':''?>"> <a class="nav-link" href="<?=base_url('admin/banner')?>">Banner</a></li>
+                <?php } ?>
+                <?php if(is_privilege(28)){ ?>
+                <li class="nav-item <?=(in_array($segment2, ['gallery']))?'active':''?>"> <a class="nav-link" href="<?=base_url('admin/gallery')?>">Photo Gallery</a></li>
                 <?php } ?>
                 
               </ul>

@@ -13,7 +13,7 @@
                     <?= csrf_field(); ?>
                         <div class="form-group">
                             <label for="page">Page For</label>
-                            <select class="form-control" name="page" id="page">
+                            <select class="form-select" name="page" id="page">
                                 <option value="">Select Page</option>
                                 <?php if($pages){ 
                                     foreach($pages as $value) { 

@@ -22,7 +22,7 @@
 
     <!-- Student Name -->
     <div style="margin-top:146px; margin-left:76px; width:643px; text-align:center; font-family:'Monotype Corsiva'; font-size:20px; font-weight:bold; color:#000;">
-        <?= ucwords($record->stu_name ?? '') ?>
+        <?= ucwords($record->stu_name ?? '') ?> , Roll No: <?=$record->uni_roll_no ?>
     </div>
 
     <!-- Reg. No & class-->

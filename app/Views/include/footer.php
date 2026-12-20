@@ -172,6 +172,37 @@
         }
     });
 </script>
+<script>
+    
+var certificateSwiper = new Swiper(".certificateSwiper", {
+    slidesPerView: 4,
+    spaceBetween: 25,
+    loop: true,
+    autoplay: {
+        delay: 2500,
+        disableOnInteraction: false
+    },
+    pagination: {
+        el: ".certificateSwiper .swiper-pagination",
+        clickable: true
+    },
+    breakpoints: {
+        0: {
+            slidesPerView: 1,
+            spaceBetween: 15
+        },
+        576: {
+            slidesPerView: 2,
+            spaceBetween: 20
+        },
+        992: {
+            slidesPerView: 4,
+            spaceBetween: 25
+        }
+    }
+});
+
+</script>
     <script>
         var swalflag = '<?=$swalflag?>';
         $(document).ready(function(){

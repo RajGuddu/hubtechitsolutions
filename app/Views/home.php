@@ -93,23 +93,31 @@
 
         <!-- Indicators -->
         <div class="carousel-indicators">
-            <button type="button" data-bs-target="#homeBannerSlider" data-bs-slide-to="0" class="active"></button>
-            <button type="button" data-bs-target="#homeBannerSlider" data-bs-slide-to="1"></button>
+            <?php if(!empty($banners)){
+                foreach($banners as $k => $list){ ?>
+                    <button type="button" data-bs-target="#homeBannerSlider" data-bs-slide-to="<?=$k?>" class="<?=$k<1?'active':''?>"></button>
+            <?php }
+            } ?>
+            <?php /* <button type="button" data-bs-target="#homeBannerSlider" data-bs-slide-to="1"></button>
             <button type="button" data-bs-target="#homeBannerSlider" data-bs-slide-to="2"></button>
             <button type="button" data-bs-target="#homeBannerSlider" data-bs-slide-to="3"></button>
-            <button type="button" data-bs-target="#homeBannerSlider" data-bs-slide-to="4"></button>
+            <button type="button" data-bs-target="#homeBannerSlider" data-bs-slide-to="4"></button> */ ?>
         </div>
 
         <!-- Slides -->
         <div class="carousel-inner">
 
             <!-- Slide 1 -->
-            <div class="carousel-item active">
-                <img src="<?= base_url('public/assets/images/bg/bg-image-14.jpg') ?>" class="d-block w-100"
+            <?php if(!empty($banners)){
+            foreach($banners as $k => $list){ ?>
+            <div class="carousel-item <?=$k<1?'active':''?>">
+                <img src="<?= base_url(IMAGE_PATH.$list->brochure) ?>" class="d-block w-100"
                     alt="Banner">
             </div>
+            <?php }
+            } ?>
 
-            <!-- Slide 2 -->
+            <?php /* <!-- Slide 2 -->
             <div class="carousel-item">
                 <img src="<?= base_url('public/assets/images/bg/bg-image-17.webp') ?>" class="d-block w-100"
                     alt="Banner">
@@ -129,7 +137,7 @@
             <div class="carousel-item">
                 <img src="<?= base_url('public/assets/images/bg/ban_1784712691.jpeg') ?>" class="d-block w-100"
                     alt="Banner">
-            </div>
+            </div> */ ?>
 
         </div>
 
@@ -865,7 +873,7 @@ alt="Testimonial">
     </div>
 </div>
 <!-- End CTA Area  -->
-<div class="edu-brand-area brand-area-2 bg-image">
+<?php /* <div class="edu-brand-area brand-area-2 bg-image">
     <div class="container">
 
         <div class="row g-5">
@@ -875,7 +883,7 @@ alt="Testimonial">
                     <div class="inner">
                         <div class="thumbnail">
                             <a href="blog-details.html">
-                                <img src="<?=base_url('public/assets/images/blog/blog-07.jpg')?>" alt="Blog Images">
+                                <img src="<?=base_url('public/assets/images/blog/blog-04.jpg')?>" alt="Blog Images">
                             </a>
                         </div>
 
@@ -928,7 +936,101 @@ alt="Testimonial">
         </div>
     </div>
 
+</div> */?>
+<div class="edu-brand-area brand-area-2 bg-image">
+    <div class="container">
+
+        <div class="swiper certificateSwiper">
+            <div class="swiper-wrapper">
+                <?php if(!empty($certificates)){
+                foreach($certificates as $list){ ?>
+                <div class="swiper-slide">
+                    <div class="edu-blog blog-style-1">
+                        <div class="inner">
+                            <div class="thumbnail">
+                                <a href="javascript:void(0)">
+                                    <img src="<?= base_url('public/assets/upload/images/'.$list->image) ?>"
+                                         class="img-fluid w-100"
+                                         alt="Certificate Image 1">
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <?php } } ?>
+
+                <?php /* <div class="swiper-slide">
+                    <div class="edu-blog blog-style-1">
+                        <div class="inner">
+                            <div class="thumbnail">
+                                <a href="#">
+                                    <img src="<?= base_url('public/assets/upload/images/cert2.png') ?>"
+                                         class="img-fluid w-100"
+                                         alt="Certificate Image 2">
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="edu-blog blog-style-1">
+                        <div class="inner">
+                            <div class="thumbnail">
+                                <a href="#">
+                                    <img src="<?= base_url('public/assets/upload/images/cert3.png') ?>"
+                                         class="img-fluid w-100"
+                                         alt="Certificate Image 3">
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="edu-blog blog-style-1">
+                        <div class="inner">
+                            <div class="thumbnail">
+                                <a href="#">
+                                    <img src="<?= base_url('public/assets/upload/images/cert4.png') ?>"
+                                         class="img-fluid w-100"
+                                         alt="Certificate Image 4">
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="edu-blog blog-style-1">
+                        <div class="inner">
+                            <div class="thumbnail">
+                                <a href="#">
+                                    <img src="<?= base_url('public/assets/upload/images/cert5.png') ?>"
+                                         class="img-fluid w-100"
+                                         alt="Certificate Image 4">
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div> */ ?>
+
+            </div>
+
+            <!-- Slider Pagination -->
+            <div class="swiper-pagination"></div>
+        </div>
+
+        <div class="text-center mt-3">
+            <a href="<?= base_url('/certificate-verification') ?>"
+               class="edu-btn">
+                Search Your Certificate Now
+                <i class="icon-4"></i>
+            </a>
+        </div>
+
+    </div>
 </div>
+
 <!-- Start Team Area  -->
 <?php /* <div class="edu-team-area team-area-1 gap-tb-text">
             <div class="container">
@@ -1303,13 +1405,16 @@ Images">
         <div class="swiper gallerySwiper">
 
             <div class="swiper-wrapper">
-
+                <?php if(!empty($galleries)){
+                foreach($galleries as $list){ ?>
                 <div class="swiper-slide">
-                    <img src="<?=base_url('public/assets/images/blog/blog-01.jpg')?>" class="img-fluid w-100"
+                    <img src="<?=base_url('public/assets/upload/images/'.$list->image)?>" class="img-fluid w-100"
                         alt="Gallery Image 1">
                 </div>
+                <?php   }
+                } ?>
 
-                <div class="swiper-slide">
+                <?php /* <div class="swiper-slide">
                     <img src="<?=base_url('public/assets/images/blog/blog-02.jpg')?>" class="img-fluid w-100"
                         alt="Gallery Image 2">
                 </div>
@@ -1342,7 +1447,7 @@ Images">
                 <div class="swiper-slide">
                     <img src="<?=base_url('public/assets/images/blog/blog-21.jpg')?>" class="img-fluid w-100"
                         alt="Gallery Image 8">
-                </div>
+                </div> */ ?>
 
             </div>
 

@@ -45,7 +45,7 @@ $routes->get('404', function(){
 $routes->get('about-us', 'Home::about_us');
 $routes->get('courses', 'Home::courses');
 $routes->get('course-details/(:any)', 'Home::course_details/$1');
-$routes->get('contact-us', 'Home::contact_us');
+$routes->match(['get','post'],'contact-us', 'Home::contact_us');
 $routes->get('terms-and-conditions', 'Home::terms_condition');
 $routes->get('privacy-policy', 'Home::privacy_policy');
 $routes->match(['get','post'],'home/save_contact_us', 'Home::save_contact_us');
@@ -180,6 +180,11 @@ $routes->group('', ['filter' => 'AuthCheck'], function($routes){
     $routes->match(['get','post'],'/admin/add_edit_banner', 'Admin::add_edit_banner');
     $routes->match(['get','post'],'/admin/add_edit_banner/(:num)', 'Admin::add_edit_banner/$1');
     $routes->match(['get','post'],'/admin/delete_banner/(:num)', 'Admin::delete_banner/$1');
+    /*********************************Photo Gallery********************************* */
+    $routes->match(['get','post'], '/admin/gallery', 'Admin\Gallery::index');
+    $routes->match(['get','post'], '/admin/gallery/(:num)', 'Admin\Gallery::index/$1');
+    $routes->get('/admin/delete_gallery/(:num)', 'Admin\Gallery::delete_gallery/$1');
+
     /**********************************Course Management******************************** */
     $routes->get('/admin/course_category', 'Admin::course_category');
     $routes->match(['get','post'],'/admin/course_category_cu', 'Admin::course_category_cu');
