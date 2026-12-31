@@ -26057,7 +26057,7 @@ body .tpd-size-medium .tpd-content {
 
 .edu-footer .footer-top {
     position: relative;
-    padding: 100px 0 95px;
+    padding: 20px 0 20px;
 }
 
 .edu-footer .footer-top::before {
@@ -26636,7 +26636,7 @@ body .tpd-size-medium .tpd-content {
 }
 
 .edu-footer .copyright-area a {
-    color: #0c2778;
+    color: white;
     -webkit-transition: background 0.2s linear;
     transition: background 0.2s linear;
 }
@@ -26658,6 +26658,7 @@ body .tpd-size-medium .tpd-content {
 .copyright-area p {
     margin-bottom: 0;
 }
+
 
 .footer-dark .copyright-area {
     border-top: 1px solid #1f2020;

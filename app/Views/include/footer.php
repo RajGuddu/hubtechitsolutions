@@ -35,12 +35,19 @@
                                         <img class="logo-light" src="<?=base_url('public/assets/images/logo/logo-dark.png')?>" alt="Corporate Logo">
                                     </a>
                                 </div>
-                                <p class="description">Lorem ipsum dolor amet consecto adi pisicing elit sed eiusm tempor incidid unt labore dolore.</p>
+                                <p class="description">HubTech IT Solutions is committed to delivering quality IT services, innovative digital solutions, and professional training to empower individuals and businesses through technology.</p>
                                 <div class="widget-information">
                                     <ul class="information-list">
-                                        <li><span>Address:</span><?=$settings->address?></li>
-                                        <li><span>Call:</span><a href="tel:+91 <?=$settings->phone?>">+91 <?=$settings->phone?></a></li>
+                                        <li><span>Address(HO):</span><?=$settings->address?></li>
+                                        <li><span>Call:</span><a href="tel:+91 <?=$settings->phone?>"><?=$settings->phone?></a></li>
                                         <li><span>Email:</span><a href="mailto:<?=$settings->email?>" target="_blank"><?=$settings->email?></a></li>
+                                    </ul>
+                                </div>
+                                <div class="widget-information mt-4">
+                                    <ul class="information-list">
+                                        <li><span>Address(CO):</span> <?=$settings->co_address?></li>
+                                        <li><span>Call:</span> <a href="tel:<?=$settings->co_phone?>"><?=$settings->co_phone?></a></li>
+                                        <li><span>Email:</span> <a href="mailto:<?=$settings->co_email?>"><?=$settings->co_email?></a></li>
                                     </ul>
                                 </div>
                             </div>

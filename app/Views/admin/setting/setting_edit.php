@@ -77,6 +77,27 @@
                                     <input class="form-control" type="text" id="instagram_link" name="instagram_link" value="<?=$settings->instagram_link ?>" >
                                 </div>
                             </div>
+                            <h4 class="py-2 text-danger">Corporate Office Details:</h4>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="co_address">Co Address</label>
+                                    <input class="form-control" type="text" id="co_address" name="co_address" value="<?=$settings->co_address ?>" >
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="co_phone">Co Phone</label>
+                                    <input class="form-control" type="text" id="co_phone" name="co_phone" value="<?=$settings->co_phone ?>" >
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="co_email">Co Email</label>
+                                    <input class="form-control" type="text" id="co_email" name="co_email" value="<?=$settings->co_email ?>" >
+                                </div>
+                            </div>
+                            
+                            
                             <h4 class="py-2 text-danger">Internship Student Notification:</h4>
                             <div class="col-md-12">
                                 <div class="form-group">

@@ -1267,3 +1267,76 @@
         }
 
     }
+
+/* Laptop Header Responsive Fix */
+@media (min-width: 1200px) and (max-width: 1399px) {
+
+    .header-navbar {
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap !important;
+        gap: 8px;
+    }
+
+    /* Logo */
+    .header-brand {
+        flex: 0 0 auto;
+    }
+
+    .header-brand .logo img {
+        max-width: 135px;
+        height: auto;
+    }
+
+    /* Navigation */
+    .header-mainnav {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .header-mainnav .mainmenu {
+        display: flex;
+        flex-wrap: nowrap !important;
+        justify-content: center;
+        gap: 2px;
+    }
+
+    .header-mainnav .mainmenu > li {
+        flex: 0 0 auto;
+    }
+
+    .header-mainnav .mainmenu > li > a {
+        font-size: 13px;
+        padding-left: 6px;
+        padding-right: 6px;
+        white-space: nowrap;
+    }
+
+    /* Right Buttons */
+    .header-right {
+        flex: 0 0 auto;
+    }
+
+    .header-right .header-action {
+        display: flex;
+        flex-wrap: nowrap !important;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .header-right .header-btn .edu-btn {
+        font-size: 11px;
+        padding: 10px 9px;
+        white-space: nowrap;
+    }
+    .header-right .header-btn .edu-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        line-height: 1.2;
+        height: 40px;
+        white-space: nowrap;
+        padding: 0 9px;
+    }
+}
